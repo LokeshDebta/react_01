@@ -1,28 +1,29 @@
-import './App.css'
-import Header from './components/header'
+import Button from "./components/Button";
+import Toggle from "./components/Toggle";
+import TextMirror from "./components/TextMirror";
+import HoverBox from "./components/HoverBox";
+import TrafficLight from "./components/TrafficLight";
+import TodoList from "./components/TodoList";
 
 function App() {
   return (
     <>
-      <Header />
+      <Button label="Save" color="blue" />
 
+      <Toggle />
+
+      <TextMirror />
+
+      <HoverBox />
+
+      <TrafficLight color="red" />
+      <TrafficLight color="yellow" />
+      <TrafficLight color="green" />
+      <TrafficLight color="black" />
+
+      <TodoList />
     </>
-  )
+  );
 }
 
-export default App
-
-
-
-
-      {/* <div id="home">
-        <h1>Home Section</h1>
-      </div>
-
-      <div id="about">
-        <h1>About Section</h1>
-      </div>
-
-      <div id="contact">
-        <h1>Contact Section</h1>
-      </div> */}
+export default App;
