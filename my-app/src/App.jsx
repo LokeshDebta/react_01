@@ -1,12 +1,16 @@
-import Card from "./components/Card";
-import ThemeButton from "./components/ThemeButton";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./Pages/Home";
+import UserProfile from "./Pages/UserProfile";
 
 function App() {
   return (
-    <div>
-      <Card />
-      <ThemeButton />
-    </div>
+    <Router>
+      <Routes>
+        <Route path="" element={<Home />} />
+        <Route path="/user/:id" element={<UserProfile />} />
+      </Routes>
+    </Router>
   );
 }
 
