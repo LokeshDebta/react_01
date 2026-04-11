@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRightLeft, Banknote } from 'lucide-react';
 import { getUser } from '../config/authConfig';
 import { encryptBody, decryptResponse } from '../utils/crypto';
-import './Dashboard.css';
+import '../style/pages/Dashboard.css';
+
 
 const Dashboard = () => {
   const [loading, setLoading] = useState(true);

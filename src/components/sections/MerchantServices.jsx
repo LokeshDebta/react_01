@@ -1,5 +1,4 @@
-import React from 'react';
-import { CreditCard, QrCode, ShieldCheck, Building2 } from 'lucide-react';
+import { Building2, CreditCard, QrCode, ShieldCheck } from 'lucide-react';
 import '../../App.css';
 
 const MerchantServices = () => {

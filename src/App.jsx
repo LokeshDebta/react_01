@@ -11,11 +11,12 @@ import './App.css';
 
 function App() {
   return (
+
     <Router>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/redirected" element={<CallbackPage />} />
-        
+
         {/* Dashboard Routes */}
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
@@ -23,11 +24,13 @@ function App() {
           <Route path="/qr" element={<QRDetails />} />
           <Route path="/reports" element={<TransactionReports />} />
         </Route>
-        
+
         {/* Redirect unknown routes to start page */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
+
+
   );
 }
 

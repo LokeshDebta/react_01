@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { encryptBody, decryptResponse } from '../utils/crypto';
-import './LanguageUpdate.css';
+import '../style/pages/LanguageUpdate.css';
+
 
 const fetchCurrentLanguageAPI = async (serialNumber, token) => {
   try {

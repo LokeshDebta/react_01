@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { login } from '../../config/authConfig';
+import { Globe, Menu, Search, Shield } from 'lucide-react';
+import { useState } from 'react';
 import pnbLogo from '../../assets/pnb.png';
-import { Search, Globe, Menu, Shield } from 'lucide-react';
-import './Navbar.css';
+import { login } from '../../config/authConfig';
+import '../../style/layout/Navbar.css';
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -15,23 +15,13 @@ const Navbar = () => {
         </div>
         
         <div className={`navbar-center ${isMobileMenuOpen ? 'active' : ''}`}>
-          <a href="#personal" className="nav-link">Personal</a>
-          <a href="#business" className="nav-link">Corporate</a>
-          <a href="#nri" className="nav-link">NRI</a>
-          <a href="#digital" className="nav-link">Digital</a>
+          <a href="#home" className="nav-link">Home</a>
+          <a href="https://pnb.bank.in/FAQ.html" className="nav-link">FAQ</a>
+          <a href="https://pnb.bank.in/contact-us.html" className="nav-link">Contact us</a>
+          <a href="https://pnb.bank.in/customers-Feedback.aspx" className="nav-link">Feedback</a>
         </div>
 
         <div className="navbar-right">
-          <div className="nav-icon-group">
-            <button className="icon-btn" aria-label="Search">
-              <Search size={20} />
-            </button>
-            <button className="icon-btn" aria-label="Language">
-              <Globe size={20} />
-              <span className="lang-text">EN</span>
-            </button>
-          </div>
-          
           <button onClick={login} className="modern-btn-login">
             <Shield size={16} />
             <span>Secure Login</span>

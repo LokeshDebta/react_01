@@ -1,9 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
 import { Menu } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { logout, getUser } from '../../config/authConfig';
-import { encryptBody, decryptResponse } from '../../utils/crypto';
-import './Layout.css';
+import { getUser, logout } from '../../config/authConfig';
+import { decryptResponse, encryptBody } from '../../utils/crypto';
+import '../../style/layout/Layout.css';
 
 const Header = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -16,7 +16,6 @@ const Header = () => {
   const user = getUser();
   const userName = user?.name || "User";
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
@@ -32,7 +31,7 @@ const Header = () => {
   };
 
   const handleViewProfile = async () => {
-    setIsProfileOpen(false); // Close dropdown
+    setIsProfileOpen(false);
     const vpaId = sessionStorage.getItem('active_vpa');
 
     if (!vpaId) {
@@ -114,9 +113,10 @@ const Header = () => {
             <div className="profile-modal-header">View Profile Details</div>
 
             <div className="profile-modal-body">
-              {isLoadingProfile ? (
-                <div style={{ textAlign: 'center', padding: '40px' }}>Loading Profile...</div>
-              ) : profileData ? (
+              {isLoadingProfile && (
+                <div style={{ textAlign: 'center', padding: '40px' }}>Loading {userName}'s Profile...</div>
+              )}
+              {!isLoadingProfile && profileData && (
                 <>
                   <div className="profile-section">
                     <div className="profile-section-title">Basic Information</div>
@@ -174,7 +174,8 @@ const Header = () => {
                     </div>
                   </div>
                 </>
-              ) : (
+              )}
+              {!isLoadingProfile && !profileData && (
                 <div style={{ textAlign: 'center', padding: '40px', color: '#e51d45' }}>Failed to load profile data</div>
               )}
             </div>

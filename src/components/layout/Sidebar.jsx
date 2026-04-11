@@ -1,7 +1,8 @@
-import React from 'react';
+import { FileText, Globe, HelpCircle, Home, QrCode } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
-import { Home, FileText, QrCode, Globe, HelpCircle } from 'lucide-react';
-import './Layout.css';
+import '../../style/layout/Layout.css';
+import pnbLogo from '../../assets/pnbLogo.png';
+
 
 const Sidebar = () => {
   const navItems = [
@@ -15,9 +16,13 @@ const Sidebar = () => {
   return (
     <div className="sidebar">
       <div className="sidebar-logo-container">
-        <div className="pnb-logo-mock">
-          <span>pnb</span>
-        </div>
+        <div className="navbar-left">
+          <img
+            src={pnbLogo}
+            alt="PNB Logo"
+            className="modern-nav-logo"
+            style={{ height: '120px' , width: '150px'}}
+          />        </div>
       </div>
       <nav className="sidebar-nav">
         {navItems.map((item) => {

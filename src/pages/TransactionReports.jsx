@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import './TransactionReports.css';
 import { Download } from 'lucide-react';
+import '../style/pages/TransactionReports.css';
 
 const TransactionReports = () => {
   const [filterType, setFilterType] = useState('Custom Range');

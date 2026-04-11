@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { encryptBody, decryptResponse } from '../utils/crypto';
 import { QRCodeSVG } from 'qrcode.react';
 import * as htmlToImage from 'html-to-image';
-import './QRDetails.css';
+import '../style/pages/QRDetails.css';
+
 
 const QRDetails = () => {
   const [loading, setLoading] = useState(true);

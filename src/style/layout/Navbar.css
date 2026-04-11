@@ -1,49 +1,57 @@
-/* Navbar.css */
+/* NAVBAR ROOT */
 .modern-navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: #a01b44; /* PNB Maroon */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: #7a1f1f; /* refined maroon */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  font-family: 'Roboto', 'Noto Sans', -apple-system, sans-serif;
 }
 
+/* CONTAINER */
 .navbar-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 40px;
-  height: 80px;
-  max-width: 1440px;
+  padding: 0 32px;
+  height: 68px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
+/* LEFT */
 .navbar-left {
   display: flex;
   align-items: center;
-  margin-right: 40px;
 }
 
 .modern-nav-logo {
-  height: 48px;
+  height: 42px;
   cursor: pointer;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  transition: transform 0.2s ease;
 }
 
+.modern-nav-logo:hover {
+  transform: scale(1.03);
+}
+
+/* CENTER NAV */
 .navbar-center {
   display: flex;
   align-items: center;
   flex: 1;
-  gap: 30px;
+  gap: 24px;
+  margin-left: 40px;
 }
 
+/* NAV LINKS */
 .nav-link {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   font-weight: 500;
-  font-size: 15px;
-  padding: 8px 12px;
-  border-radius: 6px;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 4px;
   transition: all 0.2s ease;
   position: relative;
 }
@@ -53,102 +61,112 @@
   background-color: rgba(255, 255, 255, 0.08);
 }
 
+/* subtle underline (less flashy) */
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 12px;
-  right: 12px;
+  bottom: -2px;
+  left: 8px;
+  right: 8px;
   height: 2px;
-  background-color: #fbb017;
+  background-color: #f4b400;
   transform: scaleX(0);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .nav-link:hover::after {
   transform: scaleX(1);
 }
 
+/* RIGHT SECTION */
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
+/* ICON GROUP */
 .nav-icon-group {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-right: 10px;
+  gap: 12px;
 }
 
+/* ICON BUTTON */
 .icon-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px;
-  border-radius: 50%;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
   transition: all 0.2s ease;
 }
 
 .icon-btn:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
 
+/* LANGUAGE */
 .lang-text {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
+/* LOGIN BUTTON (less flashy, more solid) */
 .modern-btn-login {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background-color: #fbb017; /* PNB Yellow */
-  color: #a01b44;
-  padding: 10px 24px;
+  gap: 6px;
+  background-color: #f4b400;
+  color: #7a1f1f;
+  padding: 8px 18px;
   border: none;
-  border-radius: 8px;
-  font-weight: 700;
+  border-radius: 4px;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 15px;
-  box-shadow: 0 4px 10px rgba(251, 176, 23, 0.3);
-  transition: all 0.3s ease;
+  font-size: 14px;
+  transition: all 0.2s ease;
 }
 
 .modern-btn-login:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(251, 176, 23, 0.4);
-  background-color: #ffb933;
+  background-color: #e0a800;
 }
 
+/* MOBILE MENU */
 .mobile-menu-btn {
   display: none;
   background: transparent;
   border: none;
   color: white;
   cursor: pointer;
-  padding: 8px;
+  padding: 6px;
 }
 
-/* Responsiveness */
+/* ===================== */
+/* RESPONSIVE */
+/* ===================== */
+
 @media (max-width: 990px) {
+
+  .navbar-container {
+    padding: 0 16px;
+  }
+
   .navbar-center {
     display: none;
     position: absolute;
-    top: 80px;
+    top: 68px;
     left: 0;
     right: 0;
-    background-color: #a01b44;
+    background-color: #7a1f1f;
     flex-direction: column;
-    padding: 20px;
+    padding: 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
   }
 
   .navbar-center.active {
@@ -158,9 +176,9 @@
   .nav-link {
     width: 100%;
     text-align: center;
-    padding: 15px;
+    padding: 12px;
   }
-  
+
   .nav-link::after {
     display: none;
   }
@@ -171,9 +189,5 @@
 
   .mobile-menu-btn {
     display: block;
-  }
-
-  .navbar-container {
-    padding: 0 20px;
   }
 }
